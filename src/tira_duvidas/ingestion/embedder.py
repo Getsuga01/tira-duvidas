@@ -1,6 +1,5 @@
 """Embedder for generating vector embeddings."""
 
-from typing import Optional
 
 
 class Embedder:

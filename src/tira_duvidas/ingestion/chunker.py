@@ -2,9 +2,8 @@
 
 import re
 from dataclasses import dataclass
-from typing import Optional
 
-from tira_duvidas.ingestion.parser import ParsedDocument, ParsedPage
+from tira_duvidas.ingestion.parser import ParsedDocument
 
 
 @dataclass
@@ -12,10 +11,10 @@ class DocumentChunk:
     """Represents a chunk of a document with metadata."""
     content: str
     source: str
-    article: Optional[str] = None
-    section: Optional[str] = None
-    page: Optional[int] = None
-    embedding: Optional[list[float]] = None
+    article: str | None = None
+    section: str | None = None
+    page: int | None = None
+    embedding: list[float] | None = None
 
 
 class SemanticChunker:
@@ -144,9 +143,9 @@ class SemanticChunker:
         self,
         parts: list[str],
         source: str,
-        article: Optional[str],
-        section: Optional[str],
-        page: Optional[int],
+        article: str | None,
+        section: str | None,
+        page: int | None,
     ) -> DocumentChunk:
         """Create a DocumentChunk from parts."""
         content = "\n\n".join(parts).strip()

@@ -3,7 +3,6 @@
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Optional
 
 import pymupdf
 
@@ -13,8 +12,8 @@ class ParsedPage:
     """Represents a parsed page from a PDF document."""
     page_number: int
     text: str
-    article: Optional[str] = None
-    section: Optional[str] = None
+    article: str | None = None
+    section: str | None = None
 
 
 @dataclass
@@ -98,7 +97,7 @@ class PDFParser:
         text = re.sub(r"[ \t]+", " ", text)
         return text.strip()
 
-    def _extract_first_match(self, text: str, pattern: re.Pattern) -> Optional[str]:
+    def _extract_first_match(self, text: str, pattern: re.Pattern) -> str | None:
         """Extract first match of pattern from text."""
         match = pattern.search(text)
         return match.group(1).strip() if match else None
